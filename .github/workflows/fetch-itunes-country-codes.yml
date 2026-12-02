@@ -1,6 +1,7 @@
 name: Fetch iTunes Country codes
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -23,17 +24,17 @@ jobs:
     strategy:
       matrix:
         # split task into parallel chunks to avoid iTunes Search API throttling
-        chunks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        chunks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
     env:
-      total_chunks: 12
+      total_chunks: 24
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: |
@@ -54,12 +55,12 @@ jobs:
     needs: [fetch-chunks]
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: |
